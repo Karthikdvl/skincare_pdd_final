@@ -1,0 +1,51 @@
+CREATE TABLE register (
+    id INT AUTO_INCREMENT PRIMARY KEY, -- Unique ID for each record
+    name VARCHAR(100) NOT NULL,       -- User's name
+    email VARCHAR(255) NOT NULL UNIQUE, -- User's email (unique for each user)
+    password VARCHAR(255) NOT NULL,  -- User's password
+    confirm_password VARCHAR(255) NOT NULL -- Confirmation password
+);
+
+
+CREATE TABLE register (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL
+);
+
+
+
+CREATE TABLE user (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL
+);
+
+
+
+CREATE TABLE cosmetics (
+    `id` INT AUTO_INCREMENT PRIMARY KEY,
+    `Label` VARCHAR(255),
+    `Brand` VARCHAR(255),
+    `Name` VARCHAR(255),
+    `Price` INT,
+    `Rank` DECIMAL(10, 2),
+    `Ingredients` TEXT,
+    `Combination` INT,
+    `Dry` INT,
+    `Normal` INT,
+    `Oily` INT,
+    `Sensitive` INT
+);
+
+CREATE TABLE product_tracking (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    brand TEXT NOT NULL,
+    opened_date DATE NOT NULL,
+    expiry_date DATE NOT NULL,
+    user_email TEXT NOT NULL
+);
+
